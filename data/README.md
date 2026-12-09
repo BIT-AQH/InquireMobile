@@ -18,24 +18,21 @@ The dataset is placed under `data/InquireMobile/`:
 ```
 data/InquireMobile/
 ├── data/
-│   ├── tasks_en.jsonl            # InquireBench evaluation tasks (en)
-│   ├── tasks_zh.jsonl            # InquireBench evaluation tasks (zh)
-│   ├── tasks_en_extended.jsonl   # extended English task set
-│   ├── tasks_{en,zh}_huawei.jsonl     # physical-device subsets
-│   ├── tasks_{en,zh}_simulator.jsonl  # emulator subsets
-│   ├── tasks_zh_huawei_7.jsonl   # physical-device subset (7 tasks)
-│   ├── interactive_sft.jsonl     # stage-1 SFT trajectories
-│   ├── interactive_grpo_401408.jsonl  # stage-2 GRPO / RLVR trajectories
-│   ├── general_grpo_5k.jsonl     # general GRPO training data
-│   ├── sft_general.jsonl         # SFT data (general)
-│   ├── sft_pos.jsonl             # SFT data (positive)
-│   └── instructions.jsonl        # raw instruction pool
-└── images/                       # screenshots referenced by the JSONL files
-    ├── trajectory/
-    └── instruction/
+│   ├── tasks_en.jsonl                 # InquireBench evaluation tasks (en, 95 tasks, with `env` field)
+│   ├── tasks_zh.jsonl                 # InquireBench evaluation tasks (zh, 95 tasks, with `env` field)
+│   ├── interactive_sft.jsonl          # stage-1 SFT trajectories (3,975 rows)
+│   ├── interactive_grpo_401408.jsonl  # stage-2 GRPO / RLVR trajectories (5,975 rows)
+│   └── instructions.jsonl             # raw instruction pool (449 rows)
+└── images/                            # screenshots referenced by the JSONL files
+    ├── trajectory/                    # 5,975 trajectory screenshots
+    └── instruction/                   # 72 instruction screenshots
 ```
 
-Image paths inside the JSONL files (e.g. `img_list`) are relative to
+Each task in `tasks_en.jsonl` and `tasks_zh.jsonl` carries an `"env"` field
+(`"physical_device"` or `"simulator"`) indicating its target execution environment;
+pass `--env` to `evaluation/eval.py` to evaluate a single environment subset.
+
+Image paths inside the JSONL files (e.g. `img_list` / `images`) are relative to
 `data/InquireMobile/`; pass this directory as `--data_root` to the training
 script.
 

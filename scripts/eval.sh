@@ -13,7 +13,8 @@ REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
 # ---- paths ---------------------------------------------------------------
 MODEL_PATH="${MODEL_PATH:-/path/to/Qwen2.5-VL-3B-Inquire-Stage1}"   # checkpoint (or base model)
-DATASET_PATH="${DATASET_PATH:-${REPO_ROOT}/data/InquireMobile/data/tasks_en_huawei.jsonl}"
+DATASET_PATH="${DATASET_PATH:-${REPO_ROOT}/data/InquireMobile/data/tasks_en.jsonl}"
+ENV="${ENV:-physical_device}"                                      # physical_device | simulator | "" (all)
 RESULT_DIR="${RESULT_DIR:-${REPO_ROOT}/results/runs}"
 LOG_DIR="${LOG_DIR:-${REPO_ROOT}/logs}"
 
@@ -30,9 +31,15 @@ API_URL="${OPENAI_BASE_URL:-}"
 
 mkdir -p "${RESULT_DIR}" "${LOG_DIR}"
 
+ENV_ARGS=()
+if [[ -n "${ENV}" ]]; then
+    ENV_ARGS+=(--env "${ENV}")
+fi
+
 CUDA_VISIBLE_DEVICES="${CUDA_VISIBLE_DEVICES:-0}" python "${REPO_ROOT}/evaluation/eval.py" \
     --model_path "${MODEL_PATH}" \
     --eval_dataset_path "${DATASET_PATH}" \
+    ${ENV_ARGS[@]+"${ENV_ARGS[@]}"} \
     --eval_result_path "${RESULT_DIR}/${TASK_NAME}.jsonl" \
     --task_name "${TASK_NAME}" \
     --device "${DEVICE}" \

@@ -14,7 +14,8 @@ Example
 
     python eval.py \
         --model_path /path/to/checkpoint \
-        --eval_dataset_path data/data/tasks_en_huawei.jsonl \
+        --eval_dataset_path data/data/tasks_en.jsonl \
+        --env physical_device \
         --eval_result_path results/eval_stage1.jsonl \
         --task_name eval_inquire_stage1 \
         --device huawei \
@@ -455,7 +456,9 @@ def main(args):
         model = model.merge_and_unload()
 
     with open(args.eval_dataset_path, "r", encoding="utf-8") as f:
-        eval_input = [json.loads(line) for line in f]
+        eval_input = [json.loads(line) for line in f if line.strip()]
+    if args.env:
+        eval_input = [item for item in eval_input if item.get("env") == args.env]
 
     os.makedirs(os.path.dirname(os.path.abspath(args.eval_result_path)), exist_ok=True)
     if not os.path.exists(args.eval_result_path):
@@ -511,6 +514,9 @@ if __name__ == "__main__":
                         help="Path to the trained model checkpoint (or base model).")
     parser.add_argument("--eval_dataset_path", type=str, required=True,
                         help="Path to the evaluation JSONL file with instructions.")
+    parser.add_argument("--env", type=str, default=None,
+                        choices=["physical_device", "simulator"],
+                        help="Optional environment filter matching each task's 'env' field.")
     parser.add_argument("--eval_result_path", type=str, required=True,
                         help="Path to the JSONL file of evaluation results.")
     parser.add_argument("--task_name", type=str, required=True,

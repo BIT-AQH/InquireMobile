@@ -174,7 +174,8 @@ export OPENAI_BASE_URL="..."            # your judge endpoint
 
 python evaluation/eval.py \
     --model_path /path/to/Qwen2.5-VL-3B-Inquire-Stage1 \
-    --eval_dataset_path data/InquireMobile/data/tasks_en_huawei.jsonl \
+    --eval_dataset_path data/InquireMobile/data/tasks_en.jsonl \
+    --env physical_device \
     --eval_result_path results/runs/eval_inquire_stage1_huawei_en.jsonl \
     --task_name eval_inquire_stage1_huawei_en \
     --device huawei \
@@ -188,7 +189,8 @@ or simply `MODEL_PATH=... OSS_BASE=... bash scripts/eval.sh`.
 | Argument | Description |
 |---|---|
 | `--model_path` | Model checkpoint (a PEFT adapter is merged automatically if present). |
-| `--eval_dataset_path` | JSONL of `{"instruction", "category", "intension"}` items. |
+| `--eval_dataset_path` | JSONL of `{"instruction", "category", "intension", "env"}` items. |
+| `--env` | Optional environment filter: `physical_device` or `simulator`. |
 | `--eval_result_path` | JSONL of per-task judge results (`reason`, `reward`, `status`, `inquiry`). |
 | `--task_name` / `--device` | Must match the device runner; locate the run under `--oss_base`. |
 | `--arch` | `qwen2_5_vl` (default) or `ui_tars` (Qwen2-VL). |
