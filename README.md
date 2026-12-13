@@ -124,8 +124,6 @@ Paths and the number of GPUs are controlled by environment variables
 
 <p align="center"><img src="assets/reward_epoch_simple.png" width="60%"></p>
 
-> Model checkpoints are released separately. *(TODO: add checkpoint links.)*
-
 ## Evaluation
 
 Evaluation on InquireBench is *online*: the agent operates a real Android
