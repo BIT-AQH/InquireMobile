@@ -2,13 +2,13 @@
 
 > **InquireMobile: Teaching VLM-based Mobile Agent to Request Human Assistance via Reinforcement Fine-Tuning**
 
+[![ACL 2026](https://img.shields.io/badge/ACL-2026-b31b1b.svg)](https://aclanthology.org/2026.acl-long.1487/)
+[![Project Page](https://img.shields.io/badge/%F0%9F%8C%90%20Project-Page-2ea44f.svg)](https://bit-aqh.github.io/InquireMobile/homepage/)
+[![Dataset](https://img.shields.io/badge/%F0%9F%A4%97%20Dataset-Hugging%20Face-yellow.svg)](https://huggingface.co/datasets/PG23/InquireMobile)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Data: CC BY 4.0](https://img.shields.io/badge/Data-CC%20BY%204.0-lightgrey.svg)](LICENSE-DATA)
-[![ACL 2026](https://img.shields.io/badge/ACL-2026-b31b1b.svg)](https://aclanthology.org/2026.acl-long.1487/)
 
 This is the official implementation of **InquireMobile** (ACL 2026).
-
-**Project page:** <https://bit-aqh.github.io/InquireMobile/homepage/> · **Paper:** <https://aclanthology.org/2026.acl-long.1487/>
 
 Recent advances in Vision-Language Models (VLMs) have enabled mobile agents to
 perceive and interact with real-world mobile environments from human
