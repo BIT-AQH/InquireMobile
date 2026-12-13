@@ -6,6 +6,7 @@
 [![Project Page](https://img.shields.io/badge/%F0%9F%8C%90%20Project-Page-2ea44f.svg)](https://bit-aqh.github.io/InquireMobile/homepage/)
 [![Dataset](https://img.shields.io/badge/%F0%9F%A4%97%20Dataset-Hugging%20Face-yellow.svg)](https://huggingface.co/datasets/PG23/InquireMobile)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Citation](https://img.shields.io/badge/%F0%9F%93%9A%20Citation-BibTeX-6f42c1.svg)](#citation)
 
 This is the official implementation of **InquireMobile** (ACL 2026).
 
