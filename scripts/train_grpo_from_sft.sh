@@ -11,7 +11,7 @@ set -euo pipefail
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 R1V_DIR="${REPO_ROOT}/R1-V/src/r1-v"
 DATA_ROOT="${DATA_ROOT:-${REPO_ROOT}/data/InquireMobile}"       # see data/README.md
-MODEL_NAME_OR_PATH="${MODEL_NAME_OR_PATH:-/path/to/qwen2_5vl-3b/interactive_sft/checkpoint-merge}"
+MODEL_NAME_OR_PATH="${MODEL_NAME_OR_PATH:-${REPO_ROOT}/checkpoints/Qwen2.5-VL-3B-Inquire-Stage1/checkpoint-merge}"
 OUTPUT_DIR="${OUTPUT_DIR:-${REPO_ROOT}/checkpoints/Qwen2.5-VL-3B-Inquire-Stage1_2}"
 NUM_GPUS="${NUM_GPUS:-4}"
 MASTER_PORT="${MASTER_PORT:-38123}"

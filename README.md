@@ -38,12 +38,13 @@ privacy-related decisions).
 ```
 .
 ├── annotation/               # data annotation pipeline (GPT-4o pre-labelling, inquiry generation, translation)
+├── configs/                  # Stage-1 LLaMA-Factory SFT & merge configs (`dataset_info.json`, `sft_llamafactory*.yaml`)
 ├── data/                     # dataset download script (data is hosted on Hugging Face)
 ├── prompts/                  # agent system prompt / action space
 ├── R1-V/                     # training code: fork of R1-V (GRPO / RLVR for VLMs)
 │   └── src/r1-v/src/open_r1/
+│       ├── sft_interactive.py    # Stage-1 LoRA SFT on interactive_sft.jsonl
 │       ├── grpo_interactive.py   # GRPO with the interactive (call_user) reward
-│       ├── sft.py                # supervised fine-tuning
 │       └── trainer/              # GRPO trainers
 ├── evaluation/
 │   ├── eval.py               # model rollout + GPT-4o judge
@@ -93,17 +94,28 @@ inquiry <code>R<sub>A</sub></code>) against the golden next action.</em></p>
 
 InquireMobile is trained from Qwen2.5-VL-3B in two stages:
 
-1. **SFT** on the interaction-annotated trajectories
-   (`data/InquireMobile/data/interactive_sft.jsonl`), with any standard
-   Qwen2.5-VL fine-tuning pipeline.
-2. **GRPO / RLVR** with the interactive (`call_user`) reward, implemented in
+1. **Stage 1 — Cold-start SFT** on the interaction-annotated trajectories
+   (`data/InquireMobile/data/interactive_sft.jsonl`, 3,975 samples; LoRA rank 8,
+   lr `1.0e-4`, 2 epochs). Run either our built-in R1-V trainer or LLaMA-Factory:
+
+```bash
+# Option A: built-in R1-V Stage-1 SFT + adapter merge
+MODEL_NAME_OR_PATH=/path/to/Qwen2.5-VL-3B-Instruct bash scripts/train_sft.sh
+
+# Option B: LLaMA-Factory (original paper recipe)
+cp configs/dataset_info.json data/InquireMobile/dataset_info.json
+llamafactory-cli train configs/sft_llamafactory.yaml
+llamafactory-cli export configs/sft_llamafactory_merge.yaml
+```
+
+2. **Stage 2 — GRPO / RLVR** with the interactive (`call_user`) reward, implemented in
    [`grpo_interactive.py`](R1-V/src/r1-v/src/open_r1/grpo_interactive.py):
 
 ```bash
-# from the merged SFT checkpoint
-MODEL_NAME_OR_PATH=/path/to/sft/checkpoint-merge bash scripts/train_grpo_from_sft.sh
+# from the merged Stage-1 SFT checkpoint
+MODEL_NAME_OR_PATH=checkpoints/Qwen2.5-VL-3B-Inquire-Stage1/checkpoint-merge bash scripts/train_grpo_from_sft.sh
 
-# or from a stage-1 checkpoint
+# or from a published stage-1 checkpoint
 MODEL_NAME_OR_PATH=/path/to/Qwen2.5-VL-3B-Inquire-Stage1 bash scripts/train_grpo_stage2.sh
 ```
 
